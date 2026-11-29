@@ -16,6 +16,7 @@ The initial design of this workflow and several command structures were adapted 
 - [Step 5: Scaffolding and gap filling](#step-5-scaffolding-and-gap-filling)
 - [Step 6: Repeat identification and masking](#step-6-repeat-identification-and-masking)
 - [Step 7: Structural annotation and gene-model refinement](#step-7-structural-annotation-and-gene-model-refinement)
+- [Step 8: Functional annotation](#step-8-functional-annotation)
 
 ## Step 0: SUP basecalling and demultiplexing
 Raw Oxford Nanopore signal data were basecalled and barcode-classified by Dr Annabel Whibley (Bragato Research Institute) using Dorado v1.1.1 with the SUP model. Reads were demultiplexed using the sequencing sample sheets and converted from BAM to compressed FASTQ format. The downstream assembly workflow presented in this repository began with the resulting per-species FASTQ files.
@@ -888,4 +889,43 @@ The main outputs used in downstream analyses were:
 
 * `Djucundum_repfil.gff3`: final repeat-filtered structural annotation.
 * `Djucundum_repfil_pep.fasta`: corresponding predicted protein sequences.
+
+## Step 8: Functional annotation
+We used eggNOG-mapper and InterProScan for the functional annotation of the final predicted protein sets. Prior to functional annotation, proteins shorter than 100 aa or longer than 4000 aa were excluded from the comparative genomics protein set.
+
+```
+#Use SeqKit to obtain protein lengths
+seqkit fx2tab -n -l Acoronum_repfil_pep.fasta > Acoronum_protein_lengths.tsv
+
+#Make the keep list:
+awk '$NF >= 100 && $NF <= 4000 {print $1}' Acoronum_protein_lengths.tsv > Acoronum_keep_ids.txt
+
+#Then filter for the protein fasta:
+seqkit grep -f Acoronum_keep_ids.txt Acoronum_repfil_pep.fasta > Acoronum_repfil_pep_filtered.fasta
+```
+
+The unfiltered *_repfil_pep.fasta files were retained as the complete final predicted proteomes, while the *_repfil_pep_filtered.fasta files were used for downstream comparative genomic analyses.
+
+### 8.1 eggNOG-mapper
+We used eggNOG-mapper's orthology-based functional annotation using the eggNOG v5.0.2 database and DIAMOND search mode. EggNOG-mapper database, including "eggnog.db, eggnog_proteins.dmnd, and eggnog.taxa.db" should first be downloaded into your working directory using `download_eggnog_data.py -y --data_dir /path/to/eggnog_data`.
+
+```
+set -euo pipefail
+
+module purge
+module load eggnog-mapper/2.1.14-foss-2026
+
+DBDIR=/path/to/eggnog_data/eggnog_db_v5
+
+mkdir -p species_eggnog
+
+emapper.py \
+  -i species_repfil_pep_filtered.fasta \
+  --itype proteins \
+  -m diamond \
+  --data_dir "$DBDIR" \
+  -o species \
+  --output_dir species_eggnog \
+  --cpu 14
+```
 
