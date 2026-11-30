@@ -974,15 +974,13 @@ The selected InterProScan applications provide complementary protein-family and 
 --goterms was used to include Gene Ontology mappings and --pathways to report available pathway mappings. The TSV output was retained as the main InterProScan annotation table for downstream comparative analyses.
 
 ### Final annotation files
-`species_repfil.gff3
-species_repfil_pep.fasta
-species_repfil_cds.fasta
-
-species_repfil_pep_filtered.fasta
-species_repfil_pep_filtered_fixed.fasta
-
-species.emapper.annotations
-species InterProScan TSV output`
+`species_repfil.gff3`
+`species_repfil_pep.fasta`
+`species_repfil_cds.fasta`
+`species_repfil_pep_filtered.fasta`
+`species_repfil_pep_filtered_fixed.fasta`
+`species.emapper.annotations`
+`species InterProScan TSV output`
 
 The *_repfil.gff3, *_repfil_pep.fasta and *_repfil_cds.fasta files represent the complete final structural annotation, while the length-filtered protein sets and their eggNOG-mapper and InterProScan annotations were used for downstream comparative genomic analyses.
 
