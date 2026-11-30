@@ -929,3 +929,49 @@ emapper.py \
   --cpu 14
 ```
 
+The main annotation output from this analysis is "species.emapper.annotations", and we used it for downstream analysis. This table includes orthology-based functional annotations such as gene descriptions, preferred gene names, Gene Ontology terms, KEGG orthology and pathway annotations, COG categories, EC numbers and Pfam annotations.
+
+### 8.2 InterProScan
+Protein domains and conserved functional signatures were independently annotated using InterProScan v5.78-109.0.
+
+Before running InterProScan, terminal stop symbols (*) were removed from the filtered protein FASTA. Internal stop symbols were not removed automatically, because these may indicate problematic gene predictions.
+
+```
+sed 's/\*$//' species_repfil_pep_filtered.fasta > species_repfil_pep_filtered_fixed.fasta
+#To check if the file is properly cleaned:
+grep -c '\*' species_repfil_pep_filtered_fixed.fasta
+```
+
+Running InterProScan:
+```
+set -euo pipefail
+
+module purge
+module load InterProScan/5.78-109.0-foss-2026-Perl-5.42.1-Python-3.14.4
+
+mkdir -p temp
+
+interproscan.sh \
+  -i species_repfil_pep_filtered_fixed.fasta \
+  -t p \
+  -appl Pfam,SMART,PrositeProfiles,Gene3D,SUPERFAMILY,PANTHER \
+  --goterms \
+  --pathways \
+  -f TSV,GFF3,JSON \
+  -cpu 22 \
+  -T temp/
+```
+
+The selected InterProScan applications provide complementary protein-family and domain information:
+
+- **Pfam** — protein families and conserved domains
+- **SMART** — signalling and extracellular protein domains
+- **ProSiteProfiles** — conserved protein profiles
+- **Gene3D** — structural domain assignments
+- **SUPERFAMILY** — structural and evolutionary protein classifications
+- **PANTHER** — protein families and functional classifications
+
+--goterms was used to include Gene Ontology mappings and --pathways to report available pathway mappings. The TSV output was retained as the main InterProScan annotation table for downstream comparative analyses.
+
+
+
