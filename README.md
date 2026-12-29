@@ -137,9 +137,9 @@ We first ran `Compleasm` with the `metazoa_odb10` lineage on the FLYE-assembled 
 
 We  initially estimated purge-dups coverage thresholds from the mapped-read depth distribution. Compleasm was run again after purging, and the thresholds were adjusted where necessary to balance the removal of duplicated regions against the loss of genome completeness.
 
-The Flye assembly of _Aplidium siderum_ contained less than 2% duplicated BUSCOs and, therefore, we did not process it with purge_dups.
+The Flye assembly of _A. siderum_ and _H. fasmeriana_ contained less than 2% duplicated BUSCOs and, therefore, we did not process them with purge_dups.
 
-Following haplotig purging, the retained primary assemblies were polished using one round of `Racon` followed by one round of `Medaka`. The same polishing procedure was applied directly to the Flye assembly of _Aplidium siderum_.
+Following haplotig purging, the retained primary assemblies were polished using one round of `Racon` followed by one round of `Medaka`. The same polishing procedure was applied directly to the Flye assembly of _A. siderum_ and _H. fasmeriana_.
 
 ### 3.1 Baseline completeness assessment
 
