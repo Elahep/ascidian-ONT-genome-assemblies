@@ -139,7 +139,7 @@ We  initially estimated purge-dups coverage thresholds from the mapped-read dept
 
 The Flye assembly of _Aplidium siderum_ contained less than 2% duplicated BUSCOs and, therefore, we did not process it with purge_dups.
 
-Following haplotig purging, the retained primary assemblies were polished using one round of `Racon` followed by one round of `Medaka`. The same polishing procedure was applied directly to the Flye assembly of _Aplidium sp_.
+Following haplotig purging, the retained primary assemblies were polished using one round of `Racon` followed by one round of `Medaka`. The same polishing procedure was applied directly to the Flye assembly of _Aplidium siderum_.
 
 ### 3.1 Baseline completeness assessment
 
