@@ -79,8 +79,8 @@ cat run1_sample.fq.gz run2_sample.fq.gz > species_raw_reads.fq.gz
 ```
 
 ## Step 1: Read QC and filtering
-We examined read quality and length distribution for each species with Nanoplot. Based on the Nanoplot results, we filtered raw reads with a minimum quality score of 9 (Q9) and a minimum read length of 1,000 bp. For _Aplidium phortax_ we used a minimum read length of 500 bp to retain more reads in this sample which had shorter read-length distribution. 
-We ran Nanoplot again after filtering to evaluate the retained read-length and quality distributions and to record summary statistics, including total read count, total yield and read N50.
+We examined read quality and length distribution for each species with Nanoplot. Based on the Nanoplot results, we filtered raw reads with a minimum quality score of 9 (Q9) and a minimum read length of 1,000 bp. For _Aplidium phortax_ and _Hypsistozoa fasmeriana_ we used a minimum read length of 500 bp to retain more reads in these samples, which had a shorter read-length distribution. 
+We ran Nanoplot again after filtering to evaluate the retained read-length and quality distributions and to record summary statistics, including total read count, total yield, and read N50.
 
 ```
 module load NanoPlot/1.43.0-foss-2023a-Python-3.11.6
@@ -92,7 +92,9 @@ gunzip Combined_D_marineae_1_final.fq.gz
 gunzip Combined_A_coronum_final.fq.gz
 gunzip Combined_A_phortax_1_final.fq.gz
 gunzip Combined_D_jucundum_final.fq.gz
-gunzip Combined_A_sp_final.fq.gz
+gunzip Combined_A_siderum_final.fq.gz
+gunzip Combined_Hfas_final.fq.gz
+gunzip Combined_Hsp_final.fq.gz
 
 module load chopper
 for i in D_jucundum A_coronum A_sp D_marineae_1
@@ -122,8 +124,10 @@ We used FLYE for genome assembly using the filtered fq files from the previous s
 ```
 module load Flye
 flye --nano-hq ../Chopper_filtered/Filtered_A_coronum.fq --genome-size 600m --asm-coverage 40 --out-dir Sadareanum_flye --threads 20
-flye --nano-hq ../Chopper_filtered/Filtered_A_phortax.fq --genome-size 600m --asm-coverage 40 --out-dir Sadareanum_flye --threads 20
-flye --nano-hq ../Chopper_filtered/Filtered_A_sp.fq --genome-size 600m --asm-coverage 40 --out-dir Sadareanum_flye --threads 20
+flye --nano-hq ../Chopper_filtered/Aphortax_filteredChopper500bp.fq --genome-size 600m --asm-coverage 40 --out-dir Aphortax_flye --threads 20
+flye --nano-hq ../Chopper_filtered/Filtered_A_siderum.fq --genome-size 600m --asm-coverage 40 --out-dir Sadareanum_flye --threads 20
+flye --nano-hq ../Chopper_filtered/Hfasmeriana_filteredChopper500bp.fq --genome-size 600m --asm-coverage 40 --out-dir Hfas_flye --threads 20
+flye --nano-hq ../Chopper_filtered/Filtered_Hypsistozoa_sp.fq --genome-size 600m --asm-coverage 40 --out-dir Hsp_flye --threads 20
 flye --nano-hq ../Chopper_filtered/Filtered_D_jucundum.fq --genome-size 1.1g --asm-coverage 40 --out-dir Sadareanum_flye --threads 20
 flye --nano-hq ../Chopper_filtered/Filtered_D_marineae_1.fq --genome-size 1.1g --asm-coverage 40 --out-dir Sadareanum_flye --threads 20
 ```
@@ -133,7 +137,7 @@ We first ran `Compleasm` with the `metazoa_odb10` lineage on the FLYE-assembled 
 
 We  initially estimated purge-dups coverage thresholds from the mapped-read depth distribution. Compleasm was run again after purging, and the thresholds were adjusted where necessary to balance the removal of duplicated regions against the loss of genome completeness.
 
-The Flye assembly of _Aplidium sp_. contained less than 2% duplicated BUSCOs and, therefore, we did not process it with purge_dups.
+The Flye assembly of _Aplidium siderum_ contained less than 2% duplicated BUSCOs and, therefore, we did not process it with purge_dups.
 
 Following haplotig purging, the retained primary assemblies were polished using one round of `Racon` followed by one round of `Medaka`. The same polishing procedure was applied directly to the Flye assembly of _Aplidium sp_.
 
