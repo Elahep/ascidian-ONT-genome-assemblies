@@ -1,9 +1,9 @@
 # ascidian-ONT-genome-assemblies
 This repository contains the code and workflows used to assemble and annotate ascidian genomes from Oxford Nanopore Technologies long-read sequencing data generated using R10.4.1 flow cells. These assemblies were produced for comparative genomic analyses investigating associations between gene-family evolution and geographic range size in ascidians with contrasting range limits.
 
-We assembled genomes for five species in the order Aplousobranchia:
+We assembled genomes for seven species in the order Aplousobranchia:
 
-_Aplidium siderum_. (Antarctic endemic), _Aplidium coronum_ (New Zealand range-limited), _Aplidium phortax_ (New Zealand broad-range), _Didemnum marineae_ (New Zealand range-limited), and  _Didemnum jucundum_ (trans-Tasman broad-range).
+_Aplidium siderum_. (Antarctic endemic), _Aplidium coronum_ (New Zealand range-limited), _Aplidium phortax_ (New Zealand broad-range), _Didemnum marineae_ (New Zealand range-limited),  _Didemnum jucundum_ (trans-Tasman broad-range), _Hypsistozoa fasmeriana_ (New Zealand broad-range), and _Hypsistozoa sp. (Pink)_ (New Zealand range-limited)
 
 The initial design of this workflow and several command structures were adapted from Dr Meeran Hussain’s [ONT and Illumina genome assembly and annotation workflow](https://github.com/meeranhussain/Genome_assembly_AND_annotation) for *Microctonus aethiopoides* parasitoid wasps. The workflow presented here was substantially modified for ONT-only assembly and annotation of larger ascidian genomes, with parameters and processing decisions evaluated separately for each species.
 
