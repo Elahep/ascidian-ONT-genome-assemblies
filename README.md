@@ -308,7 +308,7 @@ quast.py \
 
 ## Step 4: Contamination assessment and removal
 
-To assess contamination in our assemblies, we used `BlobToolKit v.1.1``. We needed three complementary sources of information for this step:
+To assess contamination in our assemblies, we used `BlobTools v.1.1``. We needed three complementary sources of information for this step:
 
 | Input                   | Information provided                           |
 | ----------------------- | ---------------------------------------------- |
